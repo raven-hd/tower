@@ -1,17 +1,164 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рождественская гостиная</title><style>
-*{box-sizing:border-box}html,body{margin:0;background:#171b20}body{display:grid;place-items:center;min-height:100vh}.scene{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;overflow:hidden;background:url(room.webp) center/100% 100%;cursor:url('scissors.svg') 16 16,auto}.garland{position:absolute;inset:0;width:100%;pointer-events:none}.gift{position:absolute;border:0;padding:0;background:transparent;cursor:inherit;transform-origin:50% 0;transition:filter .2s;}.gift img{width:100%;height:100%;display:block;pointer-events:none}.gift:hover,.gift:focus-visible{filter:brightness(1.13);animation:sway 1s ease-in-out infinite alternate}.gift.fall{animation:fall .65s ease-in forwards;pointer-events:none}@keyframes sway{to{transform:rotate(2deg)}from{transform:rotate(-2deg)}}@keyframes fall{to{transform:translateY(250%) rotate(15deg);opacity:0}}dialog{color:#ead9b7;background:#24211e;border:1px solid #a48a61;border-radius:8px;padding:24px 32px;text-align:center;font:20px Georgia;max-width:85%;box-shadow:0 10px 40px #0008}dialog::backdrop{background:#0005}dialog button{display:block;margin:18px auto 0;background:none;color:inherit;border:1px solid #a48a61;border-radius:4px;padding:8px 18px;font:16px Georgia;cursor:pointer}@media(prefers-reduced-motion:reduce){.gift{animation:none!important}.gift.fall{opacity:0}}
+<!doctype html>
+<html lang='ru'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Рождественская гостиная</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#171b20}body{display:grid;place-items:center;min-height:100vh}@font-face{font-family:Birdy;src:url('Birdy%20RUS.otf') format('opentype');font-display:swap}.scene{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;overflow:hidden;background:url(room.webp) center/100% 100%;cursor:url('scissors.svg') 16 16,auto;container-type:inline-size}.garland{position:absolute;inset:0;width:100%;pointer-events:none}.gift{position:absolute;border:0;padding:0;background:transparent;cursor:inherit;transform-origin:50% 0;transition:filter .2s;z-index:2}.gift img{width:100%;height:100%;display:block;pointer-events:none}.gift:hover,.gift:focus-visible{filter:brightness(1.13);animation:sway 1s ease-in-out infinite alternate}.gift.fall{animation:fall .65s ease-in forwards;pointer-events:none}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}@keyframes fall{to{transform:translateY(250%) rotate(15deg);opacity:0}}.dialog{color:#ead9b7;background:#24211e;border:1px solid #a48a61;border-radius:12px;padding:0;text-align:left;max-width:min(94vw,860px);width:860px;box-shadow:0 16px 48px #0008;overflow:hidden}.dialog::backdrop{background:#0008}.dialog-shell{padding:26px 26px 22px}.dialog-heading{margin:0 0 18px;text-align:center;color:#ead9b7;font:30px Georgia,serif}.gift-card{display:grid;grid-template-columns:minmax(230px,280px) 1fr;gap:24px;align-items:start}.card-art{background:linear-gradient(180deg,#2f2b27,#201d1a);border:1px solid #8d7351;border-radius:12px;padding:18px;display:grid;place-items:center;min-height:300px}.card-art img{max-width:100%;max-height:320px;display:block}.card-body{min-width:0}.card-title{margin:0 0 10px;color:#f2e3c4;font:700 31px Georgia,serif;line-height:1.1}.card-text{margin:0 0 14px;color:#e9dcc2;font:20px/1.45 Georgia,serif}.card-extra{margin:0 0 14px;padding:12px 14px;border:1px solid #715a42;border-radius:10px;background:#1d1a17}.card-extra-title{margin:0 0 6px;color:#dcc399;font:700 17px Georgia,serif;letter-spacing:.02em;text-transform:uppercase}.card-extra-text{margin:0;color:#f0e6d5;font:18px/1.45 Georgia,serif}.copy-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.copy-btn,.close-btn{appearance:none;border:1px solid #a48a61;background:#2c2722;color:#f0e1be;border-radius:10px;padding:10px 14px;font:18px Georgia,serif;cursor:pointer}.copy-btn{display:inline-flex;align-items:center;gap:10px}.copy-btn svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}.copy-status{color:#d9c6a0;font:16px Georgia,serif;min-height:1.2em}.copy-fallback{margin-top:12px;width:100%;min-height:88px;padding:10px;border-radius:10px;border:1px solid #715a42;background:#171411;color:#f0e6d5;font:16px/1.4 Consolas,monospace}.close-wrap{display:flex;justify-content:center;margin-top:18px}.message-card{max-width:620px;text-align:center;margin:auto;padding:10px 0 8px}.message-card p{margin:0 0 12px;color:#e9dcc2;font:20px/1.45 Georgia,serif}.message-card h3{margin:0 0 10px;color:#f2e3c4;font:700 30px Georgia,serif}.cat{position:absolute;left:69%;top:77%;width:18%;height:20%;border:0;background:transparent;cursor:inherit;z-index:2;clip-path:ellipse(49% 46% at 50% 50%)}.cat:focus-visible{outline:2px solid #d5b984;outline-offset:-4px}.cat-note{position:absolute;left:61%;bottom:25%;width:30%;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 5px #160e09aa);opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}.cat-note.visible{opacity:1;transform:translateY(0)}.cat-note svg{display:block;width:100%;height:auto;overflow:visible}.cat-note text{font-family:Birdy,Georgia,serif;fill:#49392a;font-style:normal}@media (max-width:780px){.dialog{width:min(94vw,520px)}.dialog-shell{padding:20px 18px 18px}.gift-card{grid-template-columns:1fr;gap:16px}.card-art{min-height:230px}.card-art img{max-height:260px}.card-title{font-size:28px;text-align:center}.dialog-heading{font-size:26px}.card-text,.card-extra-text{font-size:18px}}@media (prefers-reduced-motion:reduce){.gift{animation:none!important}.gift.fall{opacity:0}.cat-note{transition:none}}
 
-@font-face{font-family:Birdy;src:url('Birdy%20RUS.otf') format('opentype');font-display:swap}.scene{container-type:inline-size}.cat{position:absolute;left:69%;top:77%;width:18%;height:20%;border:0;background:transparent;cursor:inherit;z-index:2;clip-path:ellipse(49% 46% at 50% 50%)}.cat:focus-visible{outline:2px solid #d5b984;outline-offset:-4px}.cat-note{position:absolute;left:61%;bottom:25%;width:30%;z-index:3;pointer-events:none;filter:drop-shadow(0 3px 5px #160e09aa);opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s}.cat-note.visible{opacity:1;transform:translateY(0)}.cat-note svg{display:block;width:100%;height:auto;overflow:visible}.cat-note text{font-family:Birdy,Georgia,serif;fill:#49392a;font-style:normal}.cat-note .notice{font-size:10px;font-style:normal;fill:#69533e}@media(prefers-reduced-motion:reduce){.cat-note{transition:none}}
-</style></head><body><main class="scene" aria-label="Рождественская гостиная"><img class="garland" src="garland.webp" alt=""><button type="button" class="cat" aria-label="Погладить кота"></button><div class="cat-note" role="status" aria-live="polite" aria-hidden="true"><svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="paper"><stop stop-color="#f1e4c9"/><stop offset="1" stop-color="#d5bd94"/></radialGradient><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="paperclip"><path d="M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z"/></clipPath></defs><path d="M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z" fill="url(#paper)" stroke="#8d7351" stroke-width="1.7"/><rect width="360" height="130" filter="url(#grain)" opacity=".09" clip-path="url(#paperclip)"/><text x="180" y="43" text-anchor="middle" font-size="24">Мисс Эллингтон</text><text x="180" y="68" text-anchor="middle" font-size="24">узнает об этом.</text></svg></div></main><dialog><div id="heading">Твой подарок</div><p id="prize" aria-live="polite"></p><button>Забрать</button></dialog><script>
-const rects=[[730, 122, 844, 290], [834, 182, 945, 372], [944, 157, 1051, 293], [1033, 195, 1179, 394], [1156, 145, 1261, 293], [1247, 205, 1393, 393], [1381, 163, 1492, 296], [1483, 160, 1608, 378]];const scene=document.querySelector('.scene'), dialog=document.querySelector('dialog');let busy=false; const uid=new URLSearchParams(location.search).get('uid'); const valid=/^[0-9]{1,15}$/.test(uid||'')&&Number(uid)>1; const key='sb_publishable_ly45_7t0aeb9I-0Br1dD4A_w3cH2I1_';
-async function rpc(gift=null){const r=await fetch('https://evyxxjncdpvmxulxazxw.supabase.co/rest/v1/rpc/christmas_gift',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_uid:Number(uid),p_gift:gift})});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
-function show(title,message){document.querySelector('#heading').textContent=title;document.querySelector('#prize').textContent=message;dialog.querySelector('button').textContent='Закрыть';if(!dialog.open)dialog.showModal()}
-function sync(data){document.querySelectorAll('.gift').forEach(el=>{el.hidden=Number(el.dataset.index)===data.gift_index;el.classList.remove('fall')})}
-rects.forEach(([x,y,r,b],i)=>{const el=document.createElement('button');el.className='gift';el.dataset.index=i;el.setAttribute('aria-label','Подарок '+(i+1));Object.assign(el.style,{left:x/1672*100+'%',top:y/941*100+'%',width:(r-x)/1672*100+'%',height:(b-y)/941*100+'%'});el.innerHTML=`<img src="gift-${i}.webp" alt="">`;scene.append(el);el.onclick=async()=>{if(busy)return;if(!valid){show('Гостиная','Открой гостиную через форум, чтобы получить подарок.');return}busy=true;try{const data=await rpc(i);if(data.fresh){el.classList.add('fall');await new Promise(r=>setTimeout(r,650));sync(data);show('Твой рождественский подарок',data.prize)}else{sync(data);show('Хитрый какой!','Ты уже получил подарок сегодня: '+data.prize+'. Приходи завтра!')}}catch(e){show('Магия барахлит','Не удалось связаться с базой. Попробуй ещё раз.')}finally{busy=false}}});
-async function refresh(){if(!valid||busy||dialog.open)return;busy=true;try{sync(await rpc())}catch(e){console.warn(e)}finally{busy=false}}
-dialog.querySelector('button').onclick=()=>dialog.close();refresh();setInterval(refresh,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+/* Тёплые блики накладываются только на ветки с лампочками. */
+.scene{isolation:isolate}
+.fairy-lights{position:absolute;pointer-events:none;user-select:none;mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.fairy-lights{display:none}}
+</style>
+</head>
+<body>
+<main class='scene' aria-label='Рождественская гостиная'>
+<img class='garland' src='garland.webp' alt=''>
+<button type='button' class='cat' aria-label='Погладить кота'></button>
+<div class='cat-note' role='status' aria-live='polite' aria-hidden='true'><svg viewBox='0 0 360 130' xmlns='http://www.w3.org/2000/svg'><defs><radialGradient id='paper'><stop stop-color='#f1e4c9'/><stop offset='1' stop-color='#d5bd94'/></radialGradient><filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><clipPath id='paperclip'><path d='M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z'/></clipPath></defs><path d='M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z' fill='url(#paper)' stroke='#8d7351' stroke-width='1.7'/><rect width='360' height='130' filter='url(#grain)' opacity='.09' clip-path='url(#paperclip)'/><text x='180' y='43' text-anchor='middle' font-size='24'>Мисс Эллингтон</text><text x='180' y='68' text-anchor='middle' font-size='24'>узнает об этом.</text></svg></div>
+</main>
+<dialog class='dialog' id='giftDialog'><div class='dialog-shell' id='dialogShell'></div></dialog>
+<script>
+const rects=[[730,122,844,290],[834,182,945,372],[944,157,1051,293],[1033,195,1179,394],[1156,145,1261,293],[1247,205,1393,393],[1381,163,1492,296],[1483,160,1608,378]];
+const catalog={"5 галлеонов": {"title": "5 галлеонов", "image": "assets/prizes/galleons.webp", "description": "Пять блестящих галлеонов. Неплохой старт для внезапно очень важных покупок."}, "10 галлеонов": {"title": "10 галлеонов", "image": "assets/prizes/galleons.webp", "description": "Целых десять галлеонов. Можно почувствовать себя слегка опасно богатым."}, "Сертификат в Rich Peach на 15 галлеонов": {"title": "Сертификат в Rich Peach на 15 галлеонов", "image": "assets/prizes/certificate-rich-peach-15.webp", "description": "Подарочный сертификат в Rich Peach номиналом 15 галлеонов. Самое время выбрать что-нибудь приятное."}, "Сертификат в магазин «Под крылом ворона» на 15 галлеонов": {"title": "Сертификат в магазин «Под крылом ворона» на 15 галлеонов", "image": "assets/prizes/certificate-raven-wing-15.webp", "description": "Подарочный сертификат в магазин «Под крылом ворона» номиналом 15 галлеонов."}, "Стадия выращивания светлячка": {"title": "Эликсир роста", "image": "assets/prizes/growth-stage.webp", "description": "Всего одна капля — и ваш светлячок станет на одну стадию взрослее."}, "Случайная карточка": {"title": "Случайная карточка", "image": "assets/prizes/random-card.webp", "description": "Кто скрывается за золотым знаком вопроса? Возможно, именно этой карточки не хватало в вашей коллекции!"}, "Имбирный пряник": {"title": "Имбирный пряник", "image": "assets/prizes/gingerbread.webp", "description": "Ароматный, румяный и в шарфике. Слишком милый, чтобы его съесть. Хотя бы первые пять минут."}, "Леденец с предсказанием": {"title": "Леденец с предсказанием", "image": "assets/prizes/candy-bell.webp", "description": "Двойной сюрприз: случайный вкус и предсказание."}, "Мандаринка": {"title": "Мандаринка", "image": "assets/prizes/mandarin.webp", "description": "Стоит только начать её чистить, и вся гостиная Когтеврана узнает, что у вас есть мандаринка. Была. И без косточек!"}, "Шоколадный домовик": {"title": "Шоколадный домовик", "image": "assets/prizes/chocolate-elf.webp", "description": "Из нежнейшего молочного шоколада, в шуршащей праздничной фольге."}, "Пара тёплых носочков": {"title": "Пара тёплых носочков", "image": "assets/prizes/warm-socks.webp", "description": "Один с оленями, другой с ёлочками. Производитель уверяет, что именно так и было задумано."}, "Бенгальский огонёк": {"title": "Бенгальский огонёк", "image": "assets/prizes/sparkler.webp", "description": "Тёплое золотое сияние, которое делает зимний вечер ещё уютнее."}, "Рождественская хлопушка": {"title": "Рождественская хлопушка", "image": "assets/prizes/cracker.webp", "description": "Внутри — бумажная корона, добрая шутка и столько конфетти, что домовики будут находить его в гостиной до самой Пасхи."}, "Купон на кусочек тарта и чашечку чая": {"title": "Купон на кусочек тарта и чашечку чая", "image": "assets/prizes/tart-tea-coupon.webp", "description": "В лавке «Под крылом ворона» вас ждут ароматный чай, нежный ягодный тарт и законный повод отложить все дела на потом."}, "Пробное занятие по танцам в БеЭле": {"title": "Пробное занятие по танцам в БеЭле", "image": "assets/prizes/dance-class-beele.webp", "description": "Купон на пробное занятие по танцам в БеЭле."}, "Купон на обнимашки со старостой": {"title": "Купон на обнимашки со старостой", "image": "assets/prizes/hug-coupon.webp", "description": "Даёт право на одну порцию крепких старостинских объятий. Срок действия не ограничен. Старосты в ассортименте."}, "Raven Juice Claw — Имбирный пряник": {"title": "Raven Juice Claw — Имбирный пряник", "image": "assets/prizes/raven-juice-gingerbread.webp", "description": "Рождественский сок со вкусом имбирного пряника — пряный, сладкий и подозрительно похожий на десерт, которому выдали трубочку."}, "Raven Juice Claw — Солёная карамель": {"title": "Raven Juice Claw — Солёная карамель", "image": "assets/prizes/raven-juice-salted-caramel.webp", "description": "Сладкая карамель с лёгкой солёной ноткой. Для тех случаев, когда обычный сок звучит недостаточно празднично."}, "Raven Juice Claw — Ванильный зефир": {"title": "Raven Juice Claw — Ванильный зефир", "image": "assets/prizes/raven-juice-vanilla-marshmallow.webp", "description": "Мягкий ванильный вкус с зефирной сладостью. Почти облако в маленькой синей пачке."}, "Рождественская свечка": {"title": "Рождественская свечка", "image": "assets/prizes/gingerbread.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Ёлочная игрушка": {"title": "Ёлочная игрушка", "image": "assets/prizes/random-card.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Волшебный леденец": {"title": "Волшебный леденец", "image": "assets/prizes/candy-star.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Рождественский чай": {"title": "Рождественский чай", "image": "assets/prizes/tart-tea-coupon.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Шоколадная лягушка": {"title": "Шоколадная лягушка", "image": "assets/prizes/chocolate-elf.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Праздничное перо": {"title": "Праздничное перо", "image": "assets/prizes/random-card.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}, "Плюшевая сова": {"title": "Плюшевая сова", "image": "assets/prizes/hug-coupon.webp", "description": "Подарок из старого списка. После обновления функции завтра уже будет новый набор."}};
+const candies=[{"flavor": "Вишня и шоколад", "shape": "Колокольчик", "image": "assets/prizes/candy-bell.webp"}, {"flavor": "Яблоко и карамель", "shape": "Ёлочка", "image": "assets/prizes/candy-tree.webp"}, {"flavor": "Клюква и апельсин", "shape": "Ёлочный шар", "image": "assets/prizes/candy-bauble.webp"}, {"flavor": "Мята и белый шоколад", "shape": "Снежинка", "image": "assets/prizes/candy-snowflake.webp"}, {"flavor": "Груша и ваниль", "shape": "Звезда", "image": "assets/prizes/candy-star.webp"}, {"flavor": "Чёрная смородина и лаванда", "shape": "Варежка", "image": "assets/prizes/candy-mitten.webp"}];
+const predictions=["В этом году одно из твоих «когда-нибудь» превратится в «сегодня».", "Желание, о котором ты почти забыл, всё ещё числится в очереди на исполнение.", "Скоро ты окажешься в нужном месте в самое удачное время.", "Грядущий год приготовил для тебя маленькое чудо. И ещё одно про запас.", "Однажды ты проснёшься и поймёшь, что всё складывается именно так, как хотелось.", "Впереди тебя ждёт приключение, которое начнётся со слов «А почему бы и нет?».", "В новом году тебе удастся то, на что раньше не хватало смелости.", "Совсем скоро у тебя появится новый повод любить зиму.", "Кто-то улыбается, когда видит твоё имя в списке присутствующих.", "Одна случайная беседа может стать началом очень важной истории.", "В ближайшее время тебя ждёт встреча, после которой захочется написать первым.", "Кто-то готов поделиться с тобой последней шоколадной лягушкой. А это серьёзно.", "В новом году в твоей жизни станет на одного близкого человека больше.", "Тебя ждёт разговор, который затянется далеко за полночь.", "Однажды в твоей совятне окажется письмо, которое захочется перечитать.", "Впереди тебя ждут тёплые объятия и совершенно бессовестное количество нежности.", "Одна из твоих домашних работ заставит преподавателя довольно кивнуть.", "Знания, которые ты считал совершенно бесполезными, внезапно пригодятся.", "Скоро тебе покорится заклинание, которое раньше получалось исключительно случайно.", "В новом году твой котёл переживёт больше, чем ты предполагаешь.", "Однажды ты откроешь учебник на нужной странице с первого раза.", "В следующем семестре ты откроешь в себе талант, о котором не подозревала даже Распределяющая Шляпа.", "Грядущий год будет богат на открытия и свершения.", "Одна из идей, высказанных тобой в шутку, станет очередным факультетским мероприятием.", "Твой следующий поход в Хогсмид закончится незапланированными покупками и полным отсутствием сожалений.", "В новом году ты обязательно станешь частью истории, которую ещё долго будут вспоминать в Башне.", "Тебя ждёт громкая победа.", "Скоро в гостиной прозвучит фраза «А давайте…». С этого момента твоя спокойная жизнь закончится.", "Звёзды предсказывают тебе долгую и счастливую жизнь в Башне Когтеврана. Декан уже всё согласовала.", "В новом году тебе предстоит узнать, что именно имели в виду старосты, когда говорили, что всё под контролем."];
+const scene=document.querySelector('.scene'),dialog=document.getElementById('giftDialog'),dialogShell=document.getElementById('dialogShell');
+const uid=new URLSearchParams(location.search).get('uid');
+const valid=/^[0-9]{1,15}$/.test(uid||'')&&Number(uid)>1;
+const key='sb_publishable_ly45_7t0aeb9I-0Br1dD4A_w3cH2I1_';
+const supabaseBase='https://evyxxjncdpvmxulxazxw.supabase.co/rest/v1/rpc/';
+let busy=false,lastData=null;
+function xmur3(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function seededPick(items,seed){const seedFn=xmur3(seed),rand=mulberry32(seedFn());return items[Math.floor(rand()*items.length)]}
+function buildVariant(data){const base=catalog[data.prize]||{title:data.prize,image:'',description:'Подарок уже сохранён за сегодняшней датой.'};const claimDate=data.date||new Date().toISOString().slice(0,10);if(data.prize==='Леденец с предсказанием'){const candy=seededPick(candies,`${uid}|${claimDate}|candy`);const prediction=seededPick(predictions,`${uid}|${claimDate}|prediction`);return{title:`${candy.shape} · ${candy.flavor}`,image:candy.image,description:'Сладкий двойной сюрприз специально для зимнего вечера.',extras:[{title:'Вкус',text:candy.flavor},{title:'Предсказание',text:prediction}],bbImage:candy.image,copyLabel:'Скопировать код картинки'}}return{title:base.title,image:base.image,description:base.description,extras:[],bbImage:base.image,copyLabel:'Скопировать код картинки'}}
+async function rpcGift(gift=null){const r=await fetch(supabaseBase+'christmas_gift',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_uid:Number(uid),p_gift:gift})});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function rpcCat(){if(!valid)return;try{await fetch(supabaseBase+'christmas_cat_click',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_uid:Number(uid)})})}catch(e){console.warn(e)}}
+function sync(data){document.querySelectorAll('.gift').forEach(el=>{el.hidden=!!(data&&Number(el.dataset.index)===data.gift_index);el.classList.remove('fall')})}
+function escapeHtml(text){return String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function bbCodeForImage(imagePath){const url=new URL(imagePath,location.href).toString();return `[center][width=200][img]${url}[/img][/width][/center]`}
+async function copyText(text){try{await navigator.clipboard.writeText(text);return'copied'}catch(e){const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.top='-9999px';document.body.append(area);area.select();area.setSelectionRange(0,area.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(err){ok=false}if(!ok){area.style.position='static';area.style.width='100%';area.style.height='90px';area.removeAttribute('readonly');dialogShell.querySelector('.copy-fallback')?.remove();area.className='copy-fallback';dialogShell.querySelector('.copy-row')?.after(area);area.focus();area.select();return'selected'}area.remove();return'copied'}}
+function showMessage(title,message){dialogShell.innerHTML=`<div class='message-card'><h3>${escapeHtml(title)}</h3><p>${escapeHtml(message)}</p><div class='close-wrap'><button class='close-btn' type='button'>Закрыть</button></div></div>`;dialogShell.querySelector('.close-btn').onclick=()=>dialog.close();if(!dialog.open)dialog.showModal()}
+function showGiftCard(data){const card=buildVariant(data);const heading=data.fresh?'Твой рождественский подарок':'Сегодня тебе уже достался подарок';const intro=data.fresh?'':'<p class="card-text">Этот подарок уже записан за тобой на сегодня.</p>';const extras=card.extras.map(x=>`<div class="card-extra"><div class="card-extra-title">${escapeHtml(x.title)}</div><p class="card-extra-text">${escapeHtml(x.text)}</p></div>`).join('');const imageBlock=card.image?`<img src="${card.image}" alt="${escapeHtml(card.title)}">`:'';dialogShell.innerHTML=`<h2 class='dialog-heading'>${heading}</h2><div class='gift-card'><div class='card-art'>${imageBlock}</div><div class='card-body'><h3 class='card-title'>${escapeHtml(card.title)}</h3>${intro}<p class='card-text'>${escapeHtml(card.description)}</p>${extras}<div class='copy-row'><button class='copy-btn' type='button' aria-label='Скопировать код картинки'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span></button><div class='copy-status' aria-live='polite'></div></div></div></div><div class='close-wrap'><button class='close-btn' type='button'>Закрыть</button></div>`;dialogShell.querySelector('.close-btn').onclick=()=>dialog.close();const copyBtn=dialogShell.querySelector('.copy-btn'),status=dialogShell.querySelector('.copy-status');copyBtn.onclick=async()=>{const result=await copyText(bbCodeForImage(card.bbImage||card.image));if(result==='copied'){status.textContent='Код скопирован.';copyBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Скопировано</span>';setTimeout(()=>{copyBtn.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span>`},1500)}else{status.textContent='Не удалось скопировать автоматически. Код уже выделен — его можно скопировать вручную.'}};if(!dialog.open)dialog.showModal()}
+rects.forEach(([x,y,r,b],i)=>{const el=document.createElement('button');el.className='gift';el.dataset.index=i;el.setAttribute('aria-label','Подарок '+(i+1));Object.assign(el.style,{left:x/1672*100+'%',top:y/941*100+'%',width:(r-x)/1672*100+'%',height:(b-y)/941*100+'%'});el.innerHTML=`<img src="gift-${i}.webp" alt="">`;scene.append(el);el.onclick=async()=>{if(busy)return;if(!valid){showMessage('Гостиная','Открой гостиную через форум, чтобы получить подарок.');return}busy=true;try{const data=await rpcGift(i);lastData=data;if(data.fresh){el.classList.add('fall');await new Promise(r=>setTimeout(r,650))}sync(data);showGiftCard(data)}catch(e){console.error(e);showMessage('Магия барахлит','Не удалось связаться с базой. Попробуй ещё раз.')}finally{busy=false}}});
+async function refresh(){if(!valid||busy||dialog.open)return;busy=true;try{const data=await rpcGift();if(data&&data.prize)lastData=data;sync(data&&data.prize?data:null)}catch(e){console.warn(e)}finally{busy=false}}
+dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{dialogShell.querySelector('.copy-fallback')?.remove()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(refresh,60000);refresh();
+const cat=document.querySelector('.cat'),catNote=document.querySelector('.cat-note');let catTimer;cat.addEventListener('click',()=>{rpcCat();clearTimeout(catTimer);catNote.setAttribute('aria-hidden','false');catNote.classList.add('visible');catTimer=setTimeout(()=>{catNote.classList.remove('visible');catNote.setAttribute('aria-hidden','true')},5000)});
+</script>
+<script>
+/* Существующие огоньки. Координаты и размеры заданы на исходном холсте 1672 × 941. */
+(() => {
+  const tree = [
+    [393,44,16], [368,57,15], [424,70,17], [412,74,18], [369,87,18], [391,103,15], 
+    [417,116,20], [405,128,20], [291,136,19], [367,138,21], [313,149,16], [348,171,22], 
+    [394,185,16], [417,189,15], [428,199,20], [499,200,18], [465,204,19], [509,211,17], 
+    [236,226,16], [354,239,19], [255,241,19], [314,253,17], [419,273,21], [437,280,19], 
+    [470,281,15], [300,282,15], [216,284,16], [457,284,15], [189,286,20], [377,287,20], 
+    [271,301,20], [274,360,16], [382,372,18], [257,380,21], [573,411,17], [590,411,16], 
+    [181,414,18], [108,419,17], [487,423,16], [469,424,20], [504,425,16], [521,432,17], 
+    [564,438,15], [580,446,18], [593,446,15], [538,459,22], [379,465,15], [162,472,17], 
+    [210,475,20], [265,476,15], [234,483,18], [407,484,16], [282,485,19], [212,491,16], 
+    [398,504,17], [410,514,16], [472,531,17], [572,544,22], [135,547,17], [607,552,15], 
+    [543,558,18], [621,562,15], [321,569,19], [467,572,20], [652,572,16], [91,579,17], 
+    [557,583,16], [102,584,18], [511,585,16], [156,591,15], [573,599,17], [222,600,17], 
+    [172,611,15], [303,619,18], [193,626,15], [704,636,18], [228,637,18], [691,637,15], 
+    [575,655,15], [674,659,17], [179,663,20], [500,671,21], [427,679,18], [119,688,17], 
+    [89,704,16], [704,705,16], [618,709,16], [78,725,17], [292,725,17], [300,740,16], 
+    [201,740,19], [320,749,19], [119,763,18], [86,773,21], [245,781,16], [592,782,20], 
+    [76,804,15]
+  ];
+  const garland = [
+    [760,48,28], [768,37,24], [775,56,19], [784,68,26], [815,86,28], [835,57,22], 
+    [861,105,27], [884,119,25], [913,104,22], [914,146,26], [938,132,26], [953,140,26], 
+    [967,127,22], [984,141,23], [1000,118,27], [1015,126,26], [1034,101,25], [1048,106,21], 
+    [1065,125,28], [1092,101,25], [1098,128,23], [1117,80,27], [1123,91,20], [1134,122,26], 
+    [1159,70,24], [1180,93,28], [1196,100,25], [1233,121,27], [1233,73,20], [1260,92,26], 
+    [1284,116,29], [1284,145,27], [1308,136,28], [1329,151,19], [1347,147,28], [1374,135,26], 
+    [1392,118,21], [1396,161,23], [1407,130,28], [1446,138,25], [1468,93,27], [1479,111,27], 
+    [1504,90,29], [1509,70,23], [1521,56,28], [1542,59,26], [1580,36,28]
+  ];
+  const scene = document.querySelector('.scene');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const glow = document.createElement('canvas');
+  glow.width = glow.height = 96;
+  const g = glow.getContext('2d');
+  if (!g) return;
+  const light = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+  light.addColorStop(0,   'rgba(255,251,226,1)');
+  light.addColorStop(.08, 'rgba(255,234,167,.99)');
+  light.addColorStop(.16, 'rgba(255,201,97,.75)');
+  light.addColorStop(.32, 'rgba(255,173,56,.41)');
+  light.addColorStop(.56, 'rgba(255,152,42,.16)');
+  light.addColorStop(.8,  'rgba(255,134,25,.044)');
+  light.addColorStop(1,   'rgba(255,134,25,0)');
+  g.fillStyle = light;
+  g.fillRect(0, 0, 96, 96);
 
-const cat=document.querySelector('.cat'), catNote=document.querySelector('.cat-note');
-let catTimer;
-cat.addEventListener('click',()=>{clearTimeout(catTimer);catNote.setAttribute('aria-hidden','false');catNote.classList.add('visible');catTimer=setTimeout(()=>{catNote.classList.remove('visible');catNote.setAttribute('aria-hidden','true')},5000)});
-</script></body></html>
+  // Два узких участка холста. Огоньки не перекрывают область нажатия подарков.
+  const layer = (points, left, top, width, height) => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.className = 'fairy-lights';
+    canvas.setAttribute('aria-hidden', 'true');
+    Object.assign(canvas.style, {
+      left: left / 1672 * 100 + '%', top: top / 941 * 100 + '%',
+      width: width / 1672 * 100 + '%', height: height / 941 * 100 + '%'
+    });
+    const bulbs = points.map(([x, y, radius]) => {
+      const phase = ((x * 137 + y * 227) % 997) / 997;
+      return {
+        x: x - left - radius, y: y - top - radius, size: 2 * radius,
+        phase: phase * Math.PI * 2,
+        speed: 3 + ((x * 37 + y * 53) % 3),
+        strength: .62 + ((x + 7 * y) % 23) * .012
+      };
+    });
+    scene.append(canvas);
+    return {canvas, ctx, bulbs};
+  };
+  const layers = [layer(tree, 0, 0, 825, 840), layer(garland, 706, 0, 925, 202)];
+  let onScreen = true, frame = 0, last = -Infinity;
+  function paint(ms) {
+    frame = requestAnimationFrame(paint);
+    if (ms - last < 1000 / 30 - 1) return;
+    last = ms;
+    const t = ms * Math.PI / 6000;
+    for (const {canvas, ctx, bulbs} of layers) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const b of bulbs) {
+        const wave = .5 + .5 * Math.sin(t * b.speed + b.phase + .6 * Math.sin(t * 2 + b.phase * 3));
+        const shimmer = .85 + .15 * Math.cos(t * 7 - b.phase * 4);
+        ctx.globalAlpha = b.strength * wave * wave * shimmer;
+        ctx.drawImage(glow, b.x, b.y, b.size, b.size);
+      }
+    }
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    const active = onScreen && !document.hidden && !reduce.matches;
+    layers.forEach(({canvas}) => { canvas.hidden = !active; });
+    if (active) {
+      last = -Infinity;
+      frame = requestAnimationFrame(paint);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      update();
+    }).observe(scene);
+  }
+  if (reduce.addEventListener) reduce.addEventListener('change', update);
+  else reduce.addListener(update);
+  document.addEventListener('visibilitychange', update);
+  update();
+})();
+
+</script>
+</body>
+</html>
