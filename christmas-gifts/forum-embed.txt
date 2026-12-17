@@ -1,0 +1,6 @@
+BBCode: [christmasgifts][/christmasgifts]
+HTML replacement (requires forum administrator; verify profile selector):
+<div class="christmas-gifts-embed"></div>
+<script>
+(()=>{const root=document.currentScript.previousElementSibling;const link=document.querySelector('.user-menu-mobile a[aria-label="Профиль"]');const uid=link?new URL(link.href,location.href).searchParams.get('u'):null;const frame=document.createElement('iframe');frame.src='https://raven-hd.github.io/christmas-gifts/'+(uid?'?uid='+encodeURIComponent(uid):'');frame.style.cssText='display:block;width:100%;aspect-ratio:1672/941;border:0';frame.title='Рождественская гостиная';root.append(frame)})();
+</script>
