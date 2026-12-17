@@ -27,7 +27,7 @@ body{display:grid;place-items:center;min-height:100vh}
 .card-art img{max-width:170px;max-height:220px;width:auto;height:auto;display:block;margin:0 auto}
 .card-body{min-width:0}
 .card-title{margin:0 0 8px;color:#f2e3c4;font:700 24px/1.15 Georgia,serif}
-.card-text{margin:0 0 12px;color:#e9dcc2;font:17px/1.45 Georgia,serif}
+.card-text{margin:0 0 12px;color:#e9dcc2;font:17px/1.45 Georgia,serif}.repeat-note{color:#d8c6a0;margin-bottom:10px}.candy-flavor{margin:-1px 0 14px;color:#d8c6a0;font:italic 16px/1.35 Georgia,serif}.prediction-label{margin:0 0 6px;color:#f2e3c4;font:700 17px/1.2 Georgia,serif}.prediction-text{margin:0 0 14px;color:#e9dcc2;font:17px/1.45 Georgia,serif}
 .card-extra{margin:0 0 10px;padding:10px 12px;border:1px solid #65523b;border-radius:10px;background:#1d1a17}
 .card-extra-title{margin:0 0 5px;color:#dcc399;font:700 12px/1.2 Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
 .card-extra-text{margin:0;color:#f0e6d5;font:16px/1.45 Georgia,serif}
@@ -66,15 +66,71 @@ let busy=false,lastData=null;
 function xmur3(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
 function mulberry32(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 function seededPick(items,seed){const seedFn=xmur3(seed),rand=mulberry32(seedFn());return items[Math.floor(rand()*items.length)]}
-function buildVariant(data){const base=catalog[data.prize]||{title:data.prize,image:'',description:'Подарок уже сохранён за сегодняшней датой.'};const claimDate=data.date||new Date().toISOString().slice(0,10);if(data.prize==='Леденец с предсказанием'){const candy=seededPick(candies,`${uid}|${claimDate}|candy`);const prediction=seededPick(predictions,`${uid}|${claimDate}|prediction`);return{title:`${candy.shape} · ${candy.flavor}`,image:candy.image,description:'Сладкий двойной сюрприз специально для зимнего вечера.',extras:[{title:'Вкус',text:candy.flavor},{title:'Предсказание',text:prediction}],bbImage:candy.image,copyLabel:'Скопировать код картинки'}}return{title:base.title,image:base.image,description:base.description,extras:[],bbImage:base.image,copyLabel:'Скопировать код картинки'}}
+function buildVariant(data){
+  const base=catalog[data.prize]||{title:data.prize,image:'',description:'Подарок уже сохранён за сегодняшней датой.'};
+  const claimDate=data.date||new Date().toISOString().slice(0,10);
+  if(data.prize==='Леденец с предсказанием'){
+    const candy=seededPick(candies,`${uid}|${claimDate}|candy`);
+    const prediction=seededPick(predictions,`${uid}|${claimDate}|prediction`);
+    return{
+      kind:'candy',
+      title:`Леденец "${candy.shape}"`,
+      flavor:candy.flavor,
+      prediction,
+      image:candy.image,
+      description:'',
+      extras:[],
+      bbImage:candy.image,
+      copyLabel:'Скопировать для форума'
+    };
+  }
+  return{
+    kind:'gift',
+    title:base.title,
+    image:base.image,
+    description:base.description,
+    extras:[],
+    bbImage:base.image,
+    copyLabel:'Скопировать для форума'
+  };
+}
 async function rpcGift(gift=null){const r=await fetch(supabaseBase+'christmas_gift',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_uid:Number(uid),p_gift:gift})});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function rpcCat(){if(!valid)return;try{await fetch(supabaseBase+'christmas_cat_click',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({p_uid:Number(uid)})})}catch(e){console.warn(e)}}
 function sync(data){document.querySelectorAll('.gift').forEach(el=>{el.hidden=!!(data&&Number(el.dataset.index)===data.gift_index);el.classList.remove('fall')})}
 function escapeHtml(text){return String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function bbCodeForImage(imagePath){const url=new URL(imagePath,location.href).toString();return `[center][width=200][img]${url}[/img][/width][/center]`}
+function bbEscape(text){return String(text).replace(/\[/g,'(').replace(/\]/g,')')}
+function bbCodeForCard(card){
+  const url=new URL(card.bbImage||card.image,location.href).toString();
+  if(card.kind==='candy'){
+    return `[center]\n[width=200][img]${url}[/img][/width]\n[h=4]${bbEscape(card.title)}[/h]\n[width=450][panel][h=5][tone=b]Предсказание:[/tone][/h]\n[hr=minimal]\n[i]${bbEscape(card.prediction)}[/i][/panel][/width]\n[/center]`;
+  }
+  return `[center]\n[width=200][img]${url}[/img][/width]\n[h=4]${bbEscape(card.title)}[/h]\n[/center]`;
+}
 async function copyText(text){try{await navigator.clipboard.writeText(text);return'copied'}catch(e){const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.top='-9999px';document.body.append(area);area.select();area.setSelectionRange(0,area.value.length);let ok=false;try{ok=document.execCommand('copy')}catch(err){ok=false}if(!ok){area.style.position='static';area.style.width='100%';area.style.height='90px';area.removeAttribute('readonly');dialogShell.querySelector('.copy-fallback')?.remove();area.className='copy-fallback';dialogShell.querySelector('.copy-row')?.after(area);area.focus();area.select();return'selected'}area.remove();return'copied'}}
 function showMessage(title,message){dialogShell.innerHTML=`<button class='dialog-close' type='button' aria-label='Закрыть'>×</button><div class='message-card'><h3>${escapeHtml(title)}</h3><p>${escapeHtml(message)}</p></div>`;dialogShell.querySelector('.dialog-close').onclick=()=>dialog.close();if(!dialog.open)dialog.showModal()}
-function showGiftCard(data){const card=buildVariant(data);const heading=data.fresh?'Твой рождественский подарок':'Сегодня тебе уже достался подарок';const intro=data.fresh?'':'<p class="card-text">Этот подарок уже записан за тобой на сегодня.</p>';const extras=card.extras.map(x=>`<div class="card-extra"><div class="card-extra-title">${escapeHtml(x.title)}</div><p class="card-extra-text">${escapeHtml(x.text)}</p></div>`).join('');const imageBlock=card.image?`<img src="${card.image}" alt="${escapeHtml(card.title)}">`:'';dialogShell.innerHTML=`<button class='dialog-close' type='button' aria-label='Закрыть'>×</button><h2 class='dialog-heading'>${heading}</h2><div class='gift-card'><div class='card-art'>${imageBlock}</div><div class='card-body'><h3 class='card-title'>${escapeHtml(card.title)}</h3>${intro}<p class='card-text'>${escapeHtml(card.description)}</p>${extras}<div class='copy-row'><button class='copy-btn' type='button' aria-label='Скопировать код картинки'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span></button><div class='copy-status' aria-live='polite'></div></div></div></div>`;dialogShell.querySelector('.dialog-close').onclick=()=>dialog.close();const copyBtn=dialogShell.querySelector('.copy-btn'),status=dialogShell.querySelector('.copy-status');copyBtn.onclick=async()=>{const result=await copyText(bbCodeForImage(card.bbImage||card.image));if(result==='copied'){status.textContent='Код скопирован.';copyBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Скопировано</span>';setTimeout(()=>{copyBtn.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span>`},1500)}else{status.textContent='Не удалось скопировать автоматически. Код уже выделен — его можно скопировать вручную.'}};if(!dialog.open)dialog.showModal()}
+function showGiftCard(data){
+  const card=buildVariant(data);
+  const heading=data.fresh?'Твой рождественский подарок':'Хитрый какой!';
+  const intro=data.fresh?'':'<p class="card-text repeat-note">Ты уже получил подарок сегодня. Приходи завтра!</p>';
+  const imageBlock=card.image?`<img src="${card.image}" alt="${escapeHtml(card.title)}">`:'';
+  const candyDetails=card.kind==='candy'
+    ? `<p class="candy-flavor">(${escapeHtml(card.flavor.toLocaleLowerCase('ru-RU'))})</p><div class="prediction-label">Предсказание</div><p class="prediction-text">${escapeHtml(card.prediction)}</p>`
+    : `<p class="card-text">${escapeHtml(card.description)}</p>`;
+  dialogShell.innerHTML=`<button class='dialog-close' type='button' aria-label='Закрыть'>×</button><h2 class='dialog-heading'>${heading}</h2><div class='gift-card'><div class='card-art'>${imageBlock}</div><div class='card-body'><h3 class='card-title'>${escapeHtml(card.title)}</h3>${intro}${candyDetails}<div class='copy-row'><button class='copy-btn' type='button' aria-label='Скопировать код для форума'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span></button><div class='copy-status' aria-live='polite'></div></div></div></div>`;
+  dialogShell.querySelector('.dialog-close').onclick=()=>dialog.close();
+  const copyBtn=dialogShell.querySelector('.copy-btn'),status=dialogShell.querySelector('.copy-status');
+  copyBtn.onclick=async()=>{
+    const result=await copyText(bbCodeForCard(card));
+    if(result==='copied'){
+      status.textContent='Код скопирован.';
+      copyBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>Скопировано</span>';
+      setTimeout(()=>{copyBtn.innerHTML=`<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M16 1H6a2 2 0 0 0-2 2v12h2V3h10V1Zm3 4H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H10V7h9v14Z'/></svg><span>${escapeHtml(card.copyLabel)}</span>`},1500);
+    }else{
+      status.textContent='Не удалось скопировать автоматически. Код уже выделен — его можно скопировать вручную.';
+    }
+  };
+  if(!dialog.open)dialog.showModal();
+}
 rects.forEach(([x,y,r,b],i)=>{const el=document.createElement('button');el.className='gift';el.dataset.index=i;el.setAttribute('aria-label','Подарок '+(i+1));Object.assign(el.style,{left:x/1672*100+'%',top:y/941*100+'%',width:(r-x)/1672*100+'%',height:(b-y)/941*100+'%'});el.innerHTML=`<img src="gift-${i}.webp" alt="">`;scene.append(el);el.onclick=async()=>{if(busy)return;if(!valid){showMessage('Гостиная','Открой гостиную через форум, чтобы получить подарок.');return}busy=true;try{const data=await rpcGift(i);lastData=data;if(data.fresh){el.classList.add('fall');await new Promise(r=>setTimeout(r,650))}sync(data);showGiftCard(data)}catch(e){console.error(e);showMessage('Магия барахлит','Не удалось связаться с базой. Попробуй ещё раз.')}finally{busy=false}}});
 async function refresh(){if(!valid||busy||dialog.open)return;busy=true;try{const data=await rpcGift();if(data&&data.prize)lastData=data;sync(data&&data.prize?data:null)}catch(e){console.warn(e)}finally{busy=false}}
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{dialogShell.querySelector('.copy-fallback')?.remove()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});setInterval(refresh,60000);refresh();
