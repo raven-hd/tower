@@ -287,7 +287,7 @@ const cat=document.querySelector('.cat'),catNote=document.querySelector('.cat-no
   }
   const fragment = document.createDocumentFragment();
   for (const item of ornaments) {
-    if (!item || typeof item.src !== 'string' || !/^assets\/prizes\/toys\/[a-zA-Z0-9_-]+\.webp$/.test(item.src)) continue;
+    if (!item || typeof item.src !== 'string' || !/^assets\/ornaments\/[a-zA-Z0-9_-]+\.webp$/.test(item.src)) continue;
     if (![item.left,item.top,item.width,item.rotation].every(Number.isFinite) || item.left < 0 || item.left > 100 || item.top < 0 || item.top > 100 || item.width <= 0 || item.width > 100) continue;
     const img = document.createElement('img');
     img.className = 'tree-ornament';
