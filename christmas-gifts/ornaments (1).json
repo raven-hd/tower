@@ -1,0 +1,16 @@
+[
+  {
+    "src": "assets/ornaments/01.webp",
+    "left": 18.54,
+    "top": 23.38,
+    "width": 4.19,
+    "rotation": -5
+  },
+  {
+    "src": "assets/ornaments/02.webp",
+    "left": 28.11,
+    "top": 48.88,
+    "width": 4.49,
+    "rotation": 4
+  }
+]
