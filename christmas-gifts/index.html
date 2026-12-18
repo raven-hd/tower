@@ -50,9 +50,6 @@ body{display:grid;place-items:center;min-height:100vh}
 </head>
 <body>
 <main class='scene' aria-label='Рождественская гостиная'>
-<!-- Tree ornaments: coordinates on the 1672 × 941 scene -->
-<img class='tree-ornament' src='assets/prizes/toys/01.webp' alt='' style='left:18.54%;top:23.38%;width:4.19%;transform:rotate(-5deg)'>
-<img class='tree-ornament' src='assets/prizes/toys/02.webp' alt='' style='left:28.11%;top:48.88%;width:4.49%;transform:rotate(4deg)'>
 <img class='garland' src='garland.webp' alt=''>
 <button type='button' class='cat' aria-label='Погладить кота'></button>
 <div class='cat-note' role='status' aria-live='polite' aria-hidden='true'><svg viewBox='0 0 360 130' xmlns='http://www.w3.org/2000/svg'><defs><radialGradient id='paper'><stop stop-color='#f1e4c9'/><stop offset='1' stop-color='#d5bd94'/></radialGradient><filter id='grain'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><clipPath id='paperclip'><path d='M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z'/></clipPath></defs><path d='M25 14 Q90 3 180 9 Q300 2 335 19 Q354 42 341 75 Q333 99 250 98 Q160 105 100 100 L90 143 L50 97 Q39 96 30 92 Q8 81 12 48 Q10 26 25 14Z' fill='url(#paper)' stroke='#8d7351' stroke-width='1.7'/><rect width='360' height='130' filter='url(#grain)' opacity='.09' clip-path='url(#paperclip)'/><text x='180' y='43' text-anchor='middle' font-size='24'>Мисс Эллингтон</text><text x='180' y='68' text-anchor='middle' font-size='24'>узнает об этом.</text></svg></div>
@@ -270,6 +267,40 @@ const cat=document.querySelector('.cat'),catNote=document.querySelector('.cat-no
   update();
 })();
 
+</script>
+
+<script>
+(async function loadTreeOrnaments() {
+  const scene = document.querySelector('.scene');
+  const fallback = [{"src": "assets/ornaments/01.webp", "left": 18.54, "top": 23.38, "width": 4.19, "rotation": -5}, {"src": "assets/ornaments/02.webp", "left": 28.11, "top": 48.88, "width": 4.49, "rotation": 4}];
+  let ornaments = fallback;
+  try {
+    const url = new URL('ornaments.json', document.baseURI);
+    url.searchParams.set('_', Date.now().toString());
+    const response = await fetch(url, {cache: 'no-store'});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Invalid ornaments list');
+    ornaments = data;
+  } catch (error) {
+    console.warn('Ornaments: using fallback', error);
+  }
+  const fragment = document.createDocumentFragment();
+  for (const item of ornaments) {
+    if (!item || typeof item.src !== 'string' || !/^assets\/prizes\/toys\/[a-zA-Z0-9_-]+\.webp$/.test(item.src)) continue;
+    if (![item.left,item.top,item.width,item.rotation].every(Number.isFinite) || item.left < 0 || item.left > 100 || item.top < 0 || item.top > 100 || item.width <= 0 || item.width > 100) continue;
+    const img = document.createElement('img');
+    img.className = 'tree-ornament';
+    img.alt = '';
+    img.src = item.src;
+    img.style.left = item.left + '%';
+    img.style.top = item.top + '%';
+    img.style.width = item.width + '%';
+    img.style.transform = 'rotate(' + item.rotation + 'deg)';
+    fragment.append(img);
+  }
+  scene.prepend(fragment);
+})();
 </script>
 </body>
 </html>
