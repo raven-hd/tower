@@ -17,7 +17,7 @@
     "src": "assets/ornaments/03.webp",
     "left": 18.8,
     "top": 0.3,
-    "width": 6.5,
+    "width": 7.5,
     "rotation": 0
   },
   {
@@ -29,8 +29,8 @@
   },
   {
     "src": "assets/ornaments/05.webp",
-    "left": 31.9,
-    "top": 25.2,
+    "left": 31.6,
+    "top": 24.6,
     "width": 4.0,
     "rotation": -4
   },
