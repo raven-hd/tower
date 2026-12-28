@@ -31,7 +31,7 @@
     "src": "assets/ornaments/05.webp",
     "left": 31.6,
     "top": 24.6,
-    "width": 4.0,
+    "width": 3.0,
     "rotation": -4
   },
   {
@@ -61,5 +61,26 @@
     "top": 56.3,
     "width": 4.8,
     "rotation": -3
+  },
+  {
+    "src": "assets/ornaments/10.webp",
+    "left": 7.8,
+    "top": 66,
+    "width": 7.0,
+    "rotation": -5
+  },
+  {
+    "src": "assets/ornaments/11.webp",
+    "left": 24.5,
+    "top": 65,
+    "width": 3.0,
+    "rotation": 5
+  },
+  {
+    "src": "assets/ornaments/12.webp",
+    "left": 34.0,
+    "top": 71,
+    "width": 7.5,
+    "rotation": -4
   }
 ]
