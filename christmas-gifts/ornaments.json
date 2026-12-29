@@ -82,5 +82,19 @@
     "top": 71,
     "width": 7.5,
     "rotation": -4
+  },
+  {
+    "src": "assets/ornaments/13.webp",
+    "left": 5.8,
+    "top": 47.3,
+    "width": 6.4,
+    "rotation": -3
+  },
+  {
+    "src": "assets/ornaments/14.webp",
+    "left": 19.0,
+    "top": 42.0,
+    "width": 6.0,
+    "rotation": 2
   }
 ]
